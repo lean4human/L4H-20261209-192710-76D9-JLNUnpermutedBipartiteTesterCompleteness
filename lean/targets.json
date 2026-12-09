@@ -9,5 +9,35 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-192710-76D9-JLNUnpermutedBipartiteTesterCompleteness",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is it true that for every finite-dimensional bipartite entangled quantum state $\\rho$ on $\\mathbb C^{d_1}\\otimes\\mathbb C^{d_2}$ there exist finite output dimensions $n_1,n_2$ and complex testers $\\mathcal E_i:S_1^{d_i}\\to\\ell_2^{n_i}$ for $i=1,2$ such that\n\n$$\\bigl\\|(\\mathcal E_1\\otimes\\mathcal E_2)(\\rho)\\bigr\\|_{\\ell_2^{n_1}\\otimes_\\pi\\ell_2^{n_2}}>1?$$\n\nThe maps act on the original two matrix factors of $\\rho$ without any permutation of its indices. This is the two-party case of the completeness question in Section 13.",
+          "title": "Jivulescu–Lancien–Nechita’s bipartite tester-completeness question without index permutations",
+          "value": "The question tests whether local Schatten-to-Euclidean contractions followed by a projective tensor norm can detect every entangled bipartite density matrix. Completeness would characterize bipartite entanglement through local testers, while a counterexample delineates the limitations of the criterion."
+        },
+        "zh": {
+          "statement": "对任意有限维双体量子系统 $\\mathbb C^{d_1}\\otimes\\mathbb C^{d_2}$ 上的纠缠态 $\\rho$，是否都存在有限输出维数 $n_1,n_2$ 及复线性纠缠测试器 $\\mathcal E_i:S_1^{d_i}\\to\\ell_2^{n_i}$（$i=1,2$），使得\n\n$$\\bigl\\|(\\mathcal E_1\\otimes\\mathcal E_2)(\\rho)\\bigr\\|_{\\ell_2^{n_1}\\otimes_\\pi\\ell_2^{n_2}}>1?$$\n\n两个测试器直接作用于 $\\rho$ 的原始两个矩阵因子，无任何预先的指标置换。本题是第 13 节完备性问题的双体情形。",
+          "title": "Jivulescu–Lancien–Nechita 关于无指标置换的双体纠缠测试器完备性问题",
+          "value": "本题考察局部 Schatten 1 范数到欧氏空间的测试器是否能通过输出的投射张量范数检测所有双体纠缠态。完备性将给出双体纠缠的局部测试器刻画，反例则揭示该判据的适用界限。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Maria Anastasia Jivulescu",
+          "Cécilia Lancien",
+          "Ion Nechita"
+        ],
+        "locator": "arXiv:2010.06365v1, Section 13, printed and PDF p. 35, paragraph beginning “The main question that remains unanswered at this point is whether our family of entanglement criteria is complete,” specifically the two-party case. Section 11, pp. 28–29, distinguishes completeness with an index permutation.",
+        "path": "README.md",
+        "prior_credit": "Jivulescu, Lancien and Nechita posed the unpermuted completeness question in Section 13, after proving completeness with an index permutation in Theorem 11.1. TrureTuring refutes the two-party instance in D5.S3.Quantum.Entanglement.Witness.WernerTesterIncompleteness.result at revision 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5, using an entangled qutrit Werner state missed by every pair of complex testers. This also answers the universal multipartite question negatively.",
+        "revision": "7c5afb910fa02b1ca60f778add6bb1575e1638ef",
+        "sha256": "f132dc4570f27d78c02cd57d1c94335803e024d4e7f3d1a2b70e96ae11b1cd1c"
+      },
+      "state": "preparing",
+      "target_digest": "ebde1cb1ead391098dfbbc115e33b1c86ed842b7fdf791a4c7429a10537b9b92"
+    }
+  }
 }
