@@ -24,6 +24,30 @@
           "value": "本题考察局部 Schatten 1 范数到欧氏空间的测试器是否能通过输出的投射张量范数检测所有双体纠缠态。完备性将给出双体纠缠的局部测试器刻画，反例则揭示该判据的适用界限。"
         }
       },
+      "review": {
+        "boundary_cases": "A zero-dimensional input factor yields an empty matrix with trace zero. A one-dimensional side gives a product density matrix. In a zero-dimensional output the only map is zero, which cannot be a tester on a nonzero input. At the threshold one the strict detection inequality fails.",
+        "correspondence": {
+          "conclusion": "For each such input, the proposition asks for two local testers whose joint output has projective norm strictly greater than one.",
+          "correspondence": "Product indices encode the two local factors. The matrix-unit expansion preserves the row and column indices for each factor, and each local tester uses the Schatten one norm at input and the Euclidean norm at output.",
+          "definitions": "Section 2 specifies complex density matrices and the Schatten one and projective norms. Definition 3.1 specifies finite Euclidean outputs and complex-linear testers with operator norm one.",
+          "hypotheses": "The source applies to finite-dimensional entangled density matrices. The formal assumptions express this through positive semidefiniteness, unit trace and exclusion from the real convex hull of product density matrices.",
+          "reviewer": "site-review-qZqleZ7_aN7ZGbWpmqlTvlyywxGO8dZD0rVO-1lvXQY",
+          "scope": "The target formalizes the independently stated two-party question. The two local dimensions may differ. Theorem 11.1 establishes detection after a specified permutation on equal local dimensions.",
+          "source_statement": "The introduction on page 3 expressly asks whether any bipartite entangled state can be detected by a tester. Section 13 on page 35 gives the quantifiers and strict projective norm threshold in the original index order."
+        },
+        "dependencies": "Definition 2.1 supplies the projective norm, Section 2 gives the Schatten one norm and state conventions, and Definition 3.1 specifies the maps. The Lean output norm is the projective seminorm on the Bool-indexed tensor product of the two Euclidean spaces.",
+        "domains": "The two input matrix sizes and the two finite output sizes are separate natural numbers. Both local maps and their output tensor are over the complex field. The convex combinations used for separability have real coefficients.",
+        "evidence": {
+          "audit_sha256": "eed5657d97a43c6efb3bd539a1efab20b32dbfc6703e70fe0d11a2a8c4682519",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a3b4a287b67d2d236c7a90233e9ec128bfbda22dd511da4c0b0adf5a4473c4e3"
+        },
+        "nonvacuity": "The fixed Werner family theorem supplies a positive semidefinite trace-one entangled state on two three-level systems. This establishes that the state hypotheses have genuine instances.",
+        "preparer": "site-publication-b8a9806a47bf1f0e323c364d09db098708ed0857",
+        "reviewer": "site-review-qZqleZ7_aN7ZGbWpmqlTvlyywxGO8dZD0rVO-1lvXQY",
+        "source_sha256": "f3d8d4757ba92d3e1a2f135ca5f0637edafad8de8edda0b976f5f9cd6771c8f3",
+        "target_digest": "ebde1cb1ead391098dfbbc115e33b1c86ed842b7fdf791a4c7429a10537b9b92"
+      },
       "source": {
         "authors": [
           "Maria Anastasia Jivulescu",
@@ -36,7 +60,7 @@
         "revision": "b8a9806a47bf1f0e323c364d09db098708ed0857",
         "sha256": "f3d8d4757ba92d3e1a2f135ca5f0637edafad8de8edda0b976f5f9cd6771c8f3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ebde1cb1ead391098dfbbc115e33b1c86ed842b7fdf791a4c7429a10537b9b92"
     }
   }
