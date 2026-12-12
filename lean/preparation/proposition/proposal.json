@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The local dimensions are finite. The state is a positive semidefinite matrix $\\rho$ of trace $1$",
+      "id": "finite-density-state",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (d₁ d₂ : ℕ) (ρ : Matrix (Fin d₁ × Fin d₂) (Fin d₁ × Fin d₂) ℂ),\n    ρ.PosSemidef → ρ.trace = 1 → ¬ WernerTesterCompleteness.Separable ρ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is entangled when it lies outside the real convex hull of products $\\rho_1\\otimes\\rho_2$ of local density matrices.",
+      "id": "entanglement",
+      "lean_fragment": "/-- Separability is membership in the real convex hull of product density matrices. -/\ndef WernerTesterCompleteness.Separable {d₁ d₂ : ℕ}\n    (ρ : Matrix (Fin d₁ × Fin d₂) (Fin d₁ × Fin d₂) ℂ) : Prop :=\n  ρ ∈ convexHull ℝ {σ | ∃ (ρ₁ : Matrix (Fin d₁) (Fin d₁) ℂ)\n    (ρ₂ : Matrix (Fin d₂) (Fin d₂) ℂ),\n    ρ₁.PosSemidef ∧ ρ₁.trace = 1 ∧ ρ₂.PosSemidef ∧ ρ₂.trace = 1 ∧\n    σ = Matrix.kroneckerMap (· * ·) ρ₁ ρ₂}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $S_1^d=(M_d(\\mathbb C),\\|\\cdot\\|_1)$, with $\\|X\\|_1=\\operatorname{Tr}\\sqrt{X^*X}$",
+      "id": "schatten-one-norm",
+      "lean_fragment": "/-- The Schatten 1-norm of a complex matrix. -/\nnoncomputable def WernerTesterCompleteness.traceNorm {d : ℕ}\n    (A : Matrix (Fin d) (Fin d) ℂ) : ℝ :=\n  open MatrixOrder in\n  RCLike.re (CFC.sqrt (Aᴴ * A)).trace",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A complex tester is a complex-linear map $\\mathcal E:S_1^d\\to\\ell_2^n$ of operator norm exactly $1$. In finite dimension this means $\\|\\mathcal E(X)\\|_2\\le\\|X\\|_1$ for all $X$ and equality for some nonzero $X$.",
+      "id": "complex-tester",
+      "lean_fragment": "/-- A complex tester is a trace-norm to Euclidean contraction attaining equality\n    on a nonzero input. -/\ndef WernerTesterCompleteness.IsTester {d n : ℕ}\n    (e : Matrix (Fin d) (Fin d) ℂ →ₗ[ℂ] EuclideanSpace ℂ (Fin n)) : Prop :=\n  (∀ x, ‖e x‖ ≤ WernerTesterCompleteness.traceNorm x) ∧\n    ∃ x, x ≠ 0 ∧ ‖e x‖ = WernerTesterCompleteness.traceNorm x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that for every finite-dimensional bipartite entangled quantum state $\\rho$ on $\\mathbb C^{d_1}\\otimes\\mathbb C^{d_2}$ there exist finite output dimensions $n_1,n_2$ and complex testers $\\mathcal E_i:S_1^{d_i}\\to\\ell_2^{n_i}$ for $i=1,2$ such that",
+      "id": "existential-local-maps",
+      "lean_fragment": "  ∀ (d₁ d₂ : ℕ) (ρ : Matrix (Fin d₁ × Fin d₂) (Fin d₁ × Fin d₂) ℂ),\n    ρ.PosSemidef → ρ.trace = 1 → ¬ WernerTesterCompleteness.Separable ρ →\n    ∃ (n₁ n₂ : ℕ)\n      (e₁ : Matrix (Fin d₁) (Fin d₁) ℂ →ₗ[ℂ] EuclideanSpace ℂ (Fin n₁))\n      (e₂ : Matrix (Fin d₂) (Fin d₂) ℂ →ₗ[ℂ] EuclideanSpace ℂ (Fin n₂)),\n      WernerTesterCompleteness.IsTester e₁ ∧ WernerTesterCompleteness.IsTester e₂ ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The maps act on the original two matrix factors of $\\rho$ without any permutation of its indices. This is the two-party case of the completeness question in Section 13.",
+      "id": "original-index-order",
+      "lean_fragment": "/-- Apply the local testers to the matrix-unit expansion, without permuting indices. -/\nnoncomputable def WernerTesterCompleteness.testerImage {d₁ d₂ n₁ n₂ : ℕ}\n    (e₁ : Matrix (Fin d₁) (Fin d₁) ℂ →ₗ[ℂ] EuclideanSpace ℂ (Fin n₁))\n    (e₂ : Matrix (Fin d₂) (Fin d₂) ℂ →ₗ[ℂ] EuclideanSpace ℂ (Fin n₂))\n    (ρ : Matrix (Fin d₁ × Fin d₂) (Fin d₁ × Fin d₂) ℂ) :\n    ⨂[ℂ] s : Bool, EuclideanSpace ℂ (Fin (cond s n₂ n₁)) :=\n  ∑ i, ∑ j, ∑ k, ∑ l,\n    ρ (i, j) (k, l) • WernerTesterCompleteness.tensorPair\n      (e₁ (Matrix.single i k 1)) (e₂ (Matrix.single j l 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The output uses the complex projective tensor norm\n\n$$\\|z\\|_\\pi=\\inf\\left\\{\\sum_k\\|a_k\\|_2\\|b_k\\|_2:z=\\sum_k a_k\\otimes b_k\\right\\},$$\n\nwhere the decompositions are finite.",
+      "id": "euclidean-projective-output",
+      "lean_fragment": "/-- The pure tensor in the projective tensor product of two Euclidean spaces. -/\nnoncomputable def WernerTesterCompleteness.tensorPair {n₁ n₂ : ℕ}\n    (a : EuclideanSpace ℂ (Fin n₁)) (b : EuclideanSpace ℂ (Fin n₂)) :\n    ⨂[ℂ] s : Bool, EuclideanSpace ℂ (Fin (cond s n₂ n₁)) :=\n  PiTensorProduct.tprod ℂ (Bool.rec a b)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\bigl\\|(\\mathcal E_1\\otimes\\mathcal E_2)(\\rho)\\bigr\\|_{\\ell_2^{n_1}\\otimes_\\pi\\ell_2^{n_2}}>1?$$\n\nThe maps act on the original two matrix factors of",
+      "id": "strict-detection-threshold",
+      "lean_fragment": "      WernerTesterCompleteness.IsTester e₁ ∧ WernerTesterCompleteness.IsTester e₂ ∧\n        1 < ‖WernerTesterCompleteness.testerImage e₁ e₂ ρ‖",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b8a9806a47bf1f0e323c364d09db098708ed0857",
+  "reading": {
+    "en": {
+      "contribution": "For each state the proposition allows independently chosen finite output dimensions and two complex linear testers, each of operator norm one from the trace norm to the Euclidean norm. Detection requires the projective norm of the joint output to exceed one.",
+      "credit": "Maria Anastasia Jivulescu, Cécilia Lancien and Ion Nechita ask the bipartite question in their 2020 preprint and specify the original index order in its conclusion. Trureturing later supplies a counterexample using an entangled Werner state of two three-level systems with mixture parameter one third.",
+      "motivation": "The authors ask whether every entangled bipartite density matrix can be detected by applying local complex testers in the original index order and measuring the projective norm of their joint output.",
+      "statement": "Is it true that for every finite-dimensional bipartite entangled quantum state $\\rho$ on $\\mathbb C^{d_1}\\otimes\\mathbb C^{d_2}$ there exist finite output dimensions $n_1,n_2$ and complex testers $\\mathcal E_i:S_1^{d_i}\\to\\ell_2^{n_i}$ for $i=1,2$ such that\n\n$$\\bigl\\|(\\mathcal E_1\\otimes\\mathcal E_2)(\\rho)\\bigr\\|_{\\ell_2^{n_1}\\otimes_\\pi\\ell_2^{n_2}}>1?$$\n\nThe maps act on the original two matrix factors of $\\rho$ without any permutation of its indices. This is the two-party case of the completeness question in Section 13.",
+      "title": "Jivulescu–Lancien–Nechita’s bipartite tester-completeness question without index permutations"
+    },
+    "zh": {
+      "contribution": "命题允许针对每个状态分别选择两个有限输出维数和两个复线性测试器。每个测试器从迹范数到欧氏范数的算子范数恰为一，联合输出的投射张量范数须严格大于一。",
+      "credit": "Maria Anastasia Jivulescu、Cécilia Lancien 和 Ion Nechita 在二〇二〇年预印本的引言提出双体问题，并在结语明确保留原指标顺序。Trureturing 后来以混合参数为三分之一的双三能级 Werner 纠缠态给出反例。",
+      "motivation": "原作者询问，两个局部复线性测试器按原指标顺序作用于双体态时，能否通过输出的投射张量范数检测每个双体纠缠态。",
+      "statement": "对任意有限维双体量子系统 $\\mathbb C^{d_1}\\otimes\\mathbb C^{d_2}$ 上的纠缠态 $\\rho$，是否都存在有限输出维数 $n_1,n_2$ 及复线性纠缠测试器 $\\mathcal E_i:S_1^{d_i}\\to\\ell_2^{n_i}$（$i=1,2$），使得\n\n$$\\bigl\\|(\\mathcal E_1\\otimes\\mathcal E_2)(\\rho)\\bigr\\|_{\\ell_2^{n_1}\\otimes_\\pi\\ell_2^{n_2}}>1?$$\n\n两个测试器直接作用于 $\\rho$ 的原始两个矩阵因子，无任何预先的指标置换。本题是第 13 节完备性问题的双体情形。",
+      "title": "Jivulescu–Lancien–Nechita 关于无指标置换的双体纠缠测试器完备性问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-192710-76D9-JLNUnpermutedBipartiteTesterCompleteness",
+  "review_scope": {
+    "boundary_cases": "A zero-dimensional input factor yields an empty matrix with trace zero. A one-dimensional side gives a product density matrix. In a zero-dimensional output the only map is zero, which cannot be a tester on a nonzero input. At the threshold one the strict detection inequality fails.",
+    "correspondence": {
+      "conclusion": "For each such input, the proposition asks for two local testers whose joint output has projective norm strictly greater than one.",
+      "correspondence": "Product indices encode the two local factors. The matrix-unit expansion preserves the row and column indices for each factor, and each local tester uses the Schatten one norm at input and the Euclidean norm at output.",
+      "definitions": "Section 2 specifies complex density matrices and the Schatten one and projective norms. Definition 3.1 specifies finite Euclidean outputs and complex-linear testers with operator norm one.",
+      "hypotheses": "The source applies to finite-dimensional entangled density matrices. The formal assumptions express this through positive semidefiniteness, unit trace and exclusion from the real convex hull of product density matrices.",
+      "reviewer": "site-review-qZqleZ7_aN7ZGbWpmqlTvlyywxGO8dZD0rVO-1lvXQY",
+      "scope": "The target formalizes the independently stated two-party question. The two local dimensions may differ. Theorem 11.1 establishes detection after a specified permutation on equal local dimensions.",
+      "source_statement": "The introduction on page 3 expressly asks whether any bipartite entangled state can be detected by a tester. Section 13 on page 35 gives the quantifiers and strict projective norm threshold in the original index order."
+    },
+    "dependencies": "Definition 2.1 supplies the projective norm, Section 2 gives the Schatten one norm and state conventions, and Definition 3.1 specifies the maps. The Lean output norm is the projective seminorm on the Bool-indexed tensor product of the two Euclidean spaces.",
+    "domains": "The two input matrix sizes and the two finite output sizes are separate natural numbers. Both local maps and their output tensor are over the complex field. The convex combinations used for separability have real coefficients.",
+    "nonvacuity": "The fixed Werner family theorem supplies a positive semidefinite trace-one entangled state on two three-level systems. This establishes that the state hypotheses have genuine instances.",
+    "preparer": "site-publication-b8a9806a47bf1f0e323c364d09db098708ed0857",
+    "reviewer": "site-review-qZqleZ7_aN7ZGbWpmqlTvlyywxGO8dZD0rVO-1lvXQY",
+    "source_sha256": "f3d8d4757ba92d3e1a2f135ca5f0637edafad8de8edda0b976f5f9cd6771c8f3",
+    "target_digest": "ebde1cb1ead391098dfbbc115e33b1c86ed842b7fdf791a4c7429a10537b9b92"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Maria Anastasia Jivulescu",
+      "Cécilia Lancien",
+      "Ion Nechita"
+    ],
+    "locator": "arXiv:2010.06365v1, Section 13, printed and PDF p. 35, paragraph beginning “The main question that remains unanswered at this point is whether our family of entanglement criteria is complete,” specifically the two-party case. Section 11, pp. 28–29, distinguishes completeness with an index permutation.",
+    "path": "README.md",
+    "prior_credit": "Jivulescu, Lancien and Nechita posed the unpermuted completeness question in Section 13 after proving a permutation-assisted bipartite result in Theorem 11.1. Trureturing later refuted the two-party case at the fixed revision linked in the prior-solution reference, using an entangled Werner state of two three-level systems that every pair of complex testers misses. This counterexample also refutes the universal question over all party counts.",
+    "revision": "b8a9806a47bf1f0e323c364d09db098708ed0857",
+    "sha256": "f3d8d4757ba92d3e1a2f135ca5f0637edafad8de8edda0b976f5f9cd6771c8f3"
+  },
+  "source_digest": "f3d8d4757ba92d3e1a2f135ca5f0637edafad8de8edda0b976f5f9cd6771c8f3",
+  "sources": {
+    "README.md": {
+      "sha256": "f3d8d4757ba92d3e1a2f135ca5f0637edafad8de8edda0b976f5f9cd6771c8f3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder TensorProduct\nopen Matrix\n\n/-- The Schatten 1-norm of a complex matrix. -/\nnoncomputable def WernerTesterCompleteness.traceNorm {d : ℕ}\n    (A : Matrix (Fin d) (Fin d) ℂ) : ℝ :=\n  open MatrixOrder in\n  RCLike.re (CFC.sqrt (Aᴴ * A)).trace\n\n/-- A complex tester is a trace-norm to Euclidean contraction attaining equality\n    on a nonzero input. -/\ndef WernerTesterCompleteness.IsTester {d n : ℕ}\n    (e : Matrix (Fin d) (Fin d) ℂ →ₗ[ℂ] EuclideanSpace ℂ (Fin n)) : Prop :=\n  (∀ x, ‖e x‖ ≤ WernerTesterCompleteness.traceNorm x) ∧\n    ∃ x, x ≠ 0 ∧ ‖e x‖ = WernerTesterCompleteness.traceNorm x\n\n/-- The pure tensor in the projective tensor product of two Euclidean spaces. -/\nnoncomputable def WernerTesterCompleteness.tensorPair {n₁ n₂ : ℕ}\n    (a : EuclideanSpace ℂ (Fin n₁)) (b : EuclideanSpace ℂ (Fin n₂)) :\n    ⨂[ℂ] s : Bool, EuclideanSpace ℂ (Fin (cond s n₂ n₁)) :=\n  PiTensorProduct.tprod ℂ (Bool.rec a b)\n\n/-- Apply the local testers to the matrix-unit expansion, without permuting indices. -/\nnoncomputable def WernerTesterCompleteness.testerImage {d₁ d₂ n₁ n₂ : ℕ}\n    (e₁ : Matrix (Fin d₁) (Fin d₁) ℂ →ₗ[ℂ] EuclideanSpace ℂ (Fin n₁))\n    (e₂ : Matrix (Fin d₂) (Fin d₂) ℂ →ₗ[ℂ] EuclideanSpace ℂ (Fin n₂))\n    (ρ : Matrix (Fin d₁ × Fin d₂) (Fin d₁ × Fin d₂) ℂ) :\n    ⨂[ℂ] s : Bool, EuclideanSpace ℂ (Fin (cond s n₂ n₁)) :=\n  ∑ i, ∑ j, ∑ k, ∑ l,\n    ρ (i, j) (k, l) • WernerTesterCompleteness.tensorPair\n      (e₁ (Matrix.single i k 1)) (e₂ (Matrix.single j l 1))\n\n/-- Separability is membership in the real convex hull of product density matrices. -/\ndef WernerTesterCompleteness.Separable {d₁ d₂ : ℕ}\n    (ρ : Matrix (Fin d₁ × Fin d₂) (Fin d₁ × Fin d₂) ℂ) : Prop :=\n  ρ ∈ convexHull ℝ {σ | ∃ (ρ₁ : Matrix (Fin d₁) (Fin d₁) ℂ)\n    (ρ₂ : Matrix (Fin d₂) (Fin d₂) ℂ),\n    ρ₁.PosSemidef ∧ ρ₁.trace = 1 ∧ ρ₂.PosSemidef ∧ ρ₂.trace = 1 ∧\n    σ = Matrix.kroneckerMap (· * ·) ρ₁ ρ₂}\n\n/-- The unpermuted bipartite completeness question in Section 13. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d₁ d₂ : ℕ) (ρ : Matrix (Fin d₁ × Fin d₂) (Fin d₁ × Fin d₂) ℂ),\n    ρ.PosSemidef → ρ.trace = 1 → ¬ WernerTesterCompleteness.Separable ρ →\n    ∃ (n₁ n₂ : ℕ)\n      (e₁ : Matrix (Fin d₁) (Fin d₁) ℂ →ₗ[ℂ] EuclideanSpace ℂ (Fin n₁))\n      (e₂ : Matrix (Fin d₂) (Fin d₂) ℂ →ₗ[ℂ] EuclideanSpace ℂ (Fin n₂)),\n      WernerTesterCompleteness.IsTester e₁ ∧ WernerTesterCompleteness.IsTester e₂ ∧\n        1 < ‖WernerTesterCompleteness.testerImage e₁ e₂ ρ‖\n",
+    "state": "preparing",
+    "target_digest": "ebde1cb1ead391098dfbbc115e33b1c86ed842b7fdf791a4c7429a10537b9b92"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "An empty product basis produces trace zero and therefore has no state satisfying the unit-trace requirement.",
+      "clause": "finite-density-state",
+      "conclusion": "The completeness implication applies to each given density matrix once it also satisfies the entanglement hypothesis.",
+      "definitions": "A density matrix is a complex matrix on the product Hilbert space that is positive semidefinite and has trace one.",
+      "dependencies": "Section 2 identifies the finite local Hilbert spaces with complex coordinate spaces and specifies the two density conditions.",
+      "hypotheses": "Positive semidefiniteness and trace one are explicit antecedents of the claimed detection property.",
+      "nonvacuity": "The archived Werner family declaration supplies a positive semidefinite matrix of trace one on two three-level systems.",
+      "quantifiers": "The dimensions and the state are universally quantified before the choice of output dimensions or testers.",
+      "scope_and_credit": "The finite bipartite state space follows the original authors' page 3 question and the general state convention in Section 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every one-dimensional side has the unique scalar density matrix with entry one, making any bipartite state with that side a product.",
+      "clause": "entanglement",
+      "conclusion": "The existential detection conclusion is required for precisely the density matrices that are entangled in this sense.",
+      "definitions": "A product is the complex matrix Kronecker product with each factor positive semidefinite and of trace one.",
+      "dependencies": "The proof of Theorem 2.4 uses products of pure local states. Each local mixed density matrix is a convex combination of rank-one density matrices, so allowing local density matrices gives the same hull.",
+      "hypotheses": "The universal detection implication assumes the negation of real convex hull membership for the input density matrix.",
+      "nonvacuity": "The fixed Werner family declaration explicitly includes nonmembership in the same separability predicate for its example.",
+      "quantifiers": "Separability ranges over finite real convex combinations of products formed from arbitrary local density matrices.",
+      "scope_and_credit": "The separability notion is the one used by Jivulescu, Lancien and Nechita in their discussion of mixed states.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero input matrix has trace norm zero, so one needs a nonzero matrix to witness an attained operator norm of one.",
+      "clause": "schatten-one-norm",
+      "conclusion": "The positive square root has real nonnegative trace, so taking its real part in Lean yields the Schatten one norm.",
+      "definitions": "The Schatten one norm is the trace of the positive square root of the product of the conjugate transpose and the input matrix.",
+      "dependencies": "The frozen code uses matrix conjugate transpose, multiplication, positive functional calculus, matrix trace and extraction of the real part.",
+      "hypotheses": "The product with the conjugate transpose as the left factor is positive semidefinite, and the trace of its positive square root is real.",
+      "nonvacuity": "For a one-dimensional matrix with entry one the positive square root and its trace both have value one.",
+      "quantifiers": "The trace norm formula applies to every complex local input matrix, including matrices that are neither self-adjoint nor states.",
+      "scope_and_credit": "The definition on page 4 specifies the full complex matrix space as the local domain of a complex tester.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With no nonzero input or with zero output the equality-witness condition excludes the zero operator from the tester class.",
+      "clause": "complex-tester",
+      "conclusion": "The universal contraction bound and attained equality on a nonzero input are equivalent to operator norm one in the stated domain.",
+      "definitions": "The map is complex-linear with finite Euclidean output, and its operator norm is exactly one.",
+      "dependencies": "Definition 3.1 and the local Schatten and Euclidean norm definitions determine the map class used in the proof obligation.",
+      "hypotheses": "Finite input dimension gives a compact unit sphere whenever a nonzero input exists, so the supremum for a norm-one operator is attained there.",
+      "nonvacuity": "On the one-dimensional matrix space, taking its sole entry as Euclidean output gives a tester.",
+      "quantifiers": "For each candidate map the norm bound holds for every input, and a nonzero equality witness is required for that map.",
+      "scope_and_credit": "The authors distinguish complex testers from real testers on self-adjoint inputs. The frozen target selects the complex definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both sides may have different dimensions. The source question imposes no requirement that the two testers be adjoints or have equal output sizes.",
+      "clause": "existential-local-maps",
+      "conclusion": "The proposition requires a pair of individually norm-one testers and a single joint detection inequality for that pair.",
+      "definitions": "Each map takes matrices of its own local size to its own finite complex Euclidean space.",
+      "dependencies": "The two subscripts in the source formula distinguish the two independent maps and their corresponding local domains and codomains.",
+      "hypotheses": "Positive semidefiniteness, unit trace, and entanglement apply to the shared state before choosing the two testers.",
+      "nonvacuity": "The upstream counterexample tests the existential claim at a genuine entangled state and quantifies over every candidate output size.",
+      "quantifiers": "After a pair of finite input dimensions and an entangled state are given, both finite output sizes and both maps are existentially quantified.",
+      "scope_and_credit": "The original authors explicitly ask about bipartite states on page 3 and give the local tester quantifiers on page 35.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same ordered matrix-unit expansion is valid for unequal finite local dimensions as well as equal ones.",
+      "clause": "original-index-order",
+      "conclusion": "Summing the tensor products of the local images with the original state entries implements the tensor product of the two local maps.",
+      "definitions": "For a state entry indexed by row pair i and j and column pair k and l, the first map sees the matrix unit at i and k. The second map sees the matrix unit at j and l.",
+      "dependencies": "The correspondence uses the Kronecker product matrix-unit basis and the pure tensor in the two Euclidean factors.",
+      "hypotheses": "The matrix supplied to the testers is the given state on the original ordered product basis.",
+      "nonvacuity": "The ordered expansion reproduces the pure tensor of the two tester outputs on a product of local matrix units.",
+      "quantifiers": "The four summation indices range independently over the corresponding finite row and column bases of the two local factors.",
+      "scope_and_credit": "The authors explicitly require the original index order in Section 13. Their Theorem 11.1 tests a specified permutation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero output tensor has projective norm zero, with a zero-cost decomposition available.",
+      "clause": "euclidean-projective-output",
+      "conclusion": "The joint output is the ordered two-factor tensor used in the projective-norm inequality on the last line of the target.",
+      "definitions": "The first and second Bool cases take the respective Euclidean spaces. The projective norm uses the sum of the products of their Euclidean factor norms.",
+      "dependencies": "The norm used at the last line of the target is the Mathlib projective seminorm. Scalar weights in a pure tensor decomposition can be absorbed into one factor with the same cost by absolute homogeneity.",
+      "hypotheses": "Both output factors are finite-dimensional complex Euclidean spaces with their ordinary two-norms.",
+      "nonvacuity": "Definition 2.1 gives the product of the factor norms on a pure tensor, including value one for a tensor of unit vectors.",
+      "quantifiers": "The infimum underlying the norm ranges over all finite pure-tensor decompositions of the given output tensor.",
+      "scope_and_credit": "The functional defining the output norm is Definition 2.1 specialized to the two Euclidean spaces used in Section 13.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A projective norm equal to one fails the strict detection condition, just as a norm below one does.",
+      "clause": "strict-detection-threshold",
+      "conclusion": "The frozen proposition states completeness of the criterion in the bipartite case. Its negation requires an entangled state missed by every pair.",
+      "definitions": "Detection for the chosen testers means that the projective norm of their joint output strictly exceeds one.",
+      "dependencies": "The number one and the strict inequality are present in the Section 13 formula and in the last line of the frozen Lean target.",
+      "hypotheses": "The implication begins with an entangled state. Corollary 3.3 supplies the implication from detection to entanglement.",
+      "nonvacuity": "The fixed upstream result exhibits an entangled Werner state whose joint output norm is at most one for every eligible pair.",
+      "quantifiers": "The strict comparison is required of the pair of testers supplied for each state satisfying all three antecedents.",
+      "scope_and_credit": "Jivulescu, Lancien and Nechita pose completeness in the original index order. Trureturing later refutes it using a Werner state of two three-level systems.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a3b4a287b67d2d236c7a90233e9ec128bfbda22dd511da4c0b0adf5a4473c4e3",
+  "repository": "lean4human/L4H-20261209-192710-76D9-JLNUnpermutedBipartiteTesterCompleteness",
+  "reviewer_operation": "site-review-qZqleZ7_aN7ZGbWpmqlTvlyywxGO8dZD0rVO-1lvXQY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Page 3 asks directly whether testers detect every bipartite entangled state. Section 13 on page 35 gives the original-order form with local testers and a strict projective norm threshold. For every pair of finite local dimensions the target takes a positive semidefinite matrix of trace one outside the real convex hull of product densities. It then requires two possibly different finite output dimensions and two local complex linear maps of operator norm one whose ordered joint image has projective norm greater than one. The positive square root in the trace norm, the nonzero norm-attainment witnesses and the matrix-unit expansion implement the conventions of Definition 2.1, Section 2 and Definition 3.1. Corollary 3.3 proves that detection implies entanglement. The frozen proposition asks whether entanglement implies detection in the stated scope. Theorem 11.1 acts on a permutation of the state matrix entries. The fixed Werner counterexample negates the frozen proposition by bounding the output norm for every candidate pair.",
+  "source_digest": "f3d8d4757ba92d3e1a2f135ca5f0637edafad8de8edda0b976f5f9cd6771c8f3",
+  "target_id": "proposition"
+}
